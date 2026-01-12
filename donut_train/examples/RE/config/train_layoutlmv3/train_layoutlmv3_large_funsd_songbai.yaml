@@ -1,0 +1,35 @@
+# network
+model: "LayoutLMv3" # LayoutLMv3 | ErnieLayout
+resume_from_checkpoint_path: null
+result_path: "./result"
+pretrained_model_name_or_path: "/mnt/cncv_zhangbei_nas/xiaoxing/dev_projects/donut/weights/layoutlmv3-large"
+task: "RE"
+use_songbai: True
+songbai_path: "/mnt/cncv_zhangbei_nas/songbai/workspace/ocr_train/donut_xx/LayoutLMv3-DocVQA/pretrain_output/noposition_ids/model_files/layoutlmv3-large-60w-innerword-maskposition-reconstruct/last_state_dict.pth"
+
+# data
+dataset_name_or_paths: ["dataset/funsd_all_entities.py"] # should be prepared from https://github.com/beacandler/EATEN
+# xfund_lang: "funsd"
+# additional_langs: null
+inner_position_ids: True
+has_relative_attention_bias: True
+has_spatial_attention_bias: True
+
+input_size: 224
+version: "en"
+train_batch_sizes: [4]
+val_batch_sizes: [4]
+
+# training
+num_nodes: 1
+seed: 42
+lr: 2e-5 
+lr_func: "constant"
+warmup_ratio: 0.1
+max_epochs: 300
+max_steps: -1
+num_workers: 8
+val_check_interval: 1.0
+check_val_every_n_epoch: 1
+gradient_clip_val: 1.0
+verbose: True

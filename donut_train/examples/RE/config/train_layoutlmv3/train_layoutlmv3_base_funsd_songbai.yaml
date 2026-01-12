@@ -1,0 +1,38 @@
+# network
+model: "LayoutLMv3" # LayoutLMv3 | ErnieLayout
+resume_from_checkpoint_path: null
+result_path: "./result"
+pretrained_model_name_or_path: "/mnt/cncv_zhangbei_nas/xiaoxing/dev_projects/donut/weights/layoutlmv3-base"
+task: "RE"
+
+use_songbai: True
+# songbai_path: "/mnt/cncv_zhangbei_nas/songbai/workspace/ocr_train/donut_xx/LayoutLMv3-DocVQA/pretrain_output/group/model_files/layoutlmv3-base-10w-shuffle/last_state_dict.pth"
+# songbai_path: "/mnt/cncv_zhangbei_nas/songbai/workspace/ocr_train/donut_xx/LayoutLMv3-DocVQA/pretrain_output/noposition_ids/model_files/layoutlmv3-base-lmv3-baseline-e3-fix/last_state_dict.pth"
+# songbai_path: "/mnt/cncv_zhangbei_nas/songbai/workspace/ocr_train/donut_xx/LayoutLMv3-DocVQA/pretrain_output/noimage/model_files/layoutlmv3-base-cdip-innerword/last_state_dict.pth"
+songbai_path: "/mnt/cncv_zhangbei_nas/songbai/workspace/ocr_train/donut_xx/LayoutLMv3-DocVQA/pretrain_output/model_files/layoutlmv3-base-roberta-weight-resume/last_state_dict.pth"
+
+# data
+# dataset_name_or_paths: ["dataset/waybill_ads"] # should be prepared from https://github.com/beacandler/EATEN
+dataset_name_or_paths: ["dataset/funsd_all_entities.py"] # should be prepared from https://github.com/beacandler/EATEN
+# xfund_lang: "funsd"
+# additional_langs: null
+inner_position_ids: False
+
+input_size: 224
+version: "en"
+train_batch_sizes: [8]
+val_batch_sizes: [8]
+
+# training
+num_nodes: 1
+seed: 42
+lr: 5e-5
+lr_func: "constant"
+warmup_ratio: 0.1
+max_epochs: 300
+max_steps: -1
+num_workers: 8
+val_check_interval: 1.0
+check_val_every_n_epoch: 2
+gradient_clip_val: 1.0
+verbose: True

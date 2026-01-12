@@ -1,0 +1,7 @@
+### distributed training ###
+accelerate
+
+datasets
+transformers
+opencv-python
+editdistance

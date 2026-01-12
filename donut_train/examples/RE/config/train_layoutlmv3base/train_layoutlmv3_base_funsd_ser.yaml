@@ -1,0 +1,34 @@
+# network
+model: "LayoutLMv3" # LayoutLMv3 | ErnieLayout
+resume_from_checkpoint_path: null 
+result_path: "./result"
+pretrained_model_name_or_path: "/mnt/cncv_zhangbei_nas/xiaoxing/dev_projects/donut/weights/layoutlmv3-base"
+# pretrained_model_name_or_path: "/mnt/cncv_zhangbei_nas/xiaoxing/dev_projects/donut/weights/layoutlmv3-base-chinese"
+use_songbai: True
+songbai_path: "/mnt/cncv_zhangbei_nas/songbai/workspace/ocr_train/donut_xx/LayoutLMv3-DocVQA/pretrain_output/noposition_ids/model_files/layoutlmv3-base-lmv3-baseline-e3-fix/last_state_dict.pth"
+# data
+dataset_name_or_paths: ["dataset/funsd_layoutlmv3.py"] # should be prepared from https://github.com/beacandler/EATEN
+xfund_lang: "funsd"
+additional_langs: null
+inner_position_ids: True
+task: "SER"
+num_token_labels: 7
+
+input_size: 224
+version: "en"
+train_batch_sizes: [16]
+val_batch_sizes: [16]
+
+# training
+num_nodes: 1
+seed: 42
+lr: 2e-5
+lr_func: "linear"
+warmup_ratio: 0.1
+max_epochs: 300
+max_steps: -1
+num_workers: 8
+val_check_interval: 1.0
+check_val_every_n_epoch: 1
+gradient_clip_val: 1.0
+verbose: True
